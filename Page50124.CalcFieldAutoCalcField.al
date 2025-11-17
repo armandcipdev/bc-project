@@ -30,6 +30,9 @@ page 50124 PageCalcFieldAndAutoCalcField
                 trigger OnAction()
                 begin
                     if (Cust.Find('-') = true) then
+                        repeat
+                            Cust.CalcFields(Balance, "Net Change");
+                        until Cust.Next() = 0;
                 end;
             }
         }
